@@ -1,13 +1,11 @@
 
-name: Node.js Practice
-
 on:
   push:
     branches:
       - main
 
 jobs:
-  node-job:
+  build-job:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,11 +17,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check Node.js Version
-        run: node --version
+      - name: Install Dependencies
+        run: npm install
 
-      - name: Check npm Version
-        run: npm --version
-
-      - name: Print Message
-        run: echo "Node.js setup successful!"
+      - name: Run Build
+        run: npm run build
