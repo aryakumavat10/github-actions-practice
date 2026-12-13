@@ -1,5 +1,5 @@
 
-name: My First Workflow
+name: My Second Workflow
 
 on:
   push:
@@ -11,11 +11,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print Welcome Message
-        run: echo "Hello! My first GitHub Actions workflow."
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Show Current Date
-        run: date
+      - name: Show Repository Files
+        run: ls -la
 
       - name: Show Current Directory
         run: pwd
+
+      - name: Print Message
+        run: echo "Repository checkout successful!"
