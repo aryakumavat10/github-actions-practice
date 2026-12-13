@@ -1,20 +1,21 @@
+
 name: My First Workflow
 
 on:
-push:
-branches:
--main
+  push:
+    branches:
+      - main
 
 jobs:
-first-job:
-run-on: ubuntu-latest
+  first-job:
+    runs-on: ubuntu-latest
 
-steps:
--name: Print Welcome Message
-run: echo "Hello! My first Github Actions workflow."
+    steps:
+      - name: Print Welcome Message
+        run: echo "Hello! My first GitHub Actions workflow."
 
--name: show current Date 
-run: date
+      - name: Show Current Date
+        run: date
 
--name: show current Directory
-run: pwd
+      - name: Show Current Directory
+        run: pwd
