@@ -1,5 +1,5 @@
 
-name: My Second Workflow
+name: Node.js Practice
 
 on:
   push:
@@ -7,18 +7,23 @@ on:
       - main
 
 jobs:
-  first-job:
+  node-job:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Show Repository Files
-        run: ls -la
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Show Current Directory
-        run: pwd
+      - name: Check Node.js Version
+        run: node --version
+
+      - name: Check npm Version
+        run: npm --version
 
       - name: Print Message
-        run: echo "Repository checkout successful!"
+        run: echo "Node.js setup successful!"
